@@ -74,7 +74,7 @@ FOOTER = """
   <div class="col"><b>Please note</b><br>The data is synthetic and the language and embedding models are offline
        stand-ins. Answers come only from the 16 help-centre articles.</div>
 </div>
-<div class="footer-bottom">Capstone project by Munna Kumar · runs locally, nothing is sent over the network</div>
+<div class="footer-bottom">Capstone project by Sandeep Srivastava · runs locally, nothing is sent over the network</div>
 """
 
 
