@@ -35,7 +35,46 @@ div.stButton > button[kind="primary"] {background: #E40000; border-color: #E4000
 div.stButton > button[kind="primary"]:hover {background: #b80000; border-color: #b80000;}
 div[data-testid="stMetric"] {background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.18);
                              border-radius: 12px; padding: 0.7rem 0.9rem;}
+.topbar {display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+         background: linear-gradient(100deg, #E40000 0%, #b30000 100%); color: #fff; border-radius: 16px;
+         padding: 0.9rem 1.3rem; margin-bottom: 1.2rem; box-shadow: 0 6px 20px rgba(228, 0, 0, 0.25);}
+.brand {display: flex; align-items: center; gap: 0.8rem;}
+.logo {width: 42px; height: 42px; border-radius: 12px; background: rgba(255, 255, 255, 0.18);
+       display: flex; align-items: center; justify-content: center; font-size: 1.4rem;}
+.brand-name {font-size: 1.15rem; font-weight: 800; line-height: 1.1;}
+.brand-sub {font-size: 0.8rem; opacity: 0.85;}
+.badges {display: flex; gap: 0.4rem; flex-wrap: wrap;}
+.badge {background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35); color: #fff;
+        border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.76rem; font-weight: 600;}
+.footer {margin-top: 3rem; padding: 1.4rem 0 0.6rem 0; border-top: 1px solid rgba(128, 128, 128, 0.25);
+         display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; font-size: 0.85rem;}
+.footer .col {opacity: 0.8; max-width: 300px;}
+.footer b {color: #E40000; opacity: 1;}
+.footer-bottom {text-align: center; font-size: 0.78rem; opacity: 0.55; padding: 0.6rem 0 1rem 0;}
 </style>
+"""
+
+HEADER = """
+<div class="topbar">
+  <div class="brand">
+    <div class="logo">📶</div>
+    <div><div class="brand-name">Airtel Care &amp; Retention Desk</div>
+         <div class="brand-sub">Customer care console · churn-aware priority queue</div></div>
+  </div>
+  <div class="badges"><span class="badge">● Offline</span><span class="badge">No API key</span>
+       <span class="badge">Parts A–E</span></div>
+</div>
+"""
+
+FOOTER = """
+<div class="footer">
+  <div class="col"><b>Airtel Care &amp; Retention Desk</b><br>
+       IIT Roorkee E&amp;ICT × Masai capstone. Data pipeline, SQL, statistics, churn model and care assistant.</div>
+  <div class="col"><b>Built with</b><br>Python · pandas · SQLite · DuckDB · SciPy · scikit-learn · Streamlit</div>
+  <div class="col"><b>Please note</b><br>The data is synthetic and the language and embedding models are offline
+       stand-ins. Answers come only from the 16 help-centre articles.</div>
+</div>
+<div class="footer-bottom">Capstone project by Munna Kumar · runs locally, nothing is sent over the network</div>
 """
 
 
@@ -76,6 +115,7 @@ config, store = load_assistant()
 if "history" not in st.session_state:
     st.session_state.history = []
 
+st.markdown(HEADER, unsafe_allow_html=True)
 st.title("Airtel Care Desk")
 st.markdown('<p class="subtitle">Care and retention desk: clean data, SQL, statistics, a churn model and a '
             'grounded assistant. Everything runs offline.</p>', unsafe_allow_html=True)
@@ -90,7 +130,7 @@ with tab_ask:
                 % (config["strategy"].capitalize(), config["k"], config["threshold"]), unsafe_allow_html=True)
     with st.container(border=True):
         question = st.text_input("Ask the care desk", key="question",
-                                 placeholder="e.g. Can I switch to a cheaper plan mid-month?")
+                                 placeholder="e.g. Can I change my plan in the middle of the month?")
         asked = st.button("Ask", key="ask", type="primary", use_container_width=True)
         st.markdown('<div class="section">Try an example</div>', unsafe_allow_html=True)
         for i, (col, text) in enumerate(zip(st.columns(len(EXAMPLES)), EXAMPLES)):
@@ -213,6 +253,8 @@ with tab_e:
              ("Urgency-only queue", "%.1f%%" % (100 * queue["urgency_only_churn_rate"])),
              ("Risk-aware queue", "%.1f%%" % (100 * queue["risk_aware_churn_rate"]))])
     st.dataframe(csv("priority_queue.csv"), hide_index=True, use_container_width=True)
+
+st.markdown(FOOTER, unsafe_allow_html=True)
 
 # ------------------------------------------------------------------ sidebar
 with st.sidebar:
