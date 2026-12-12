@@ -258,6 +258,8 @@ QUESTIONS = [  # question id, question, gold article id ("" = nothing in the kno
     ("Q39", "Does the company pay a dividend?", ""),
     ("Q40", "Can I book a train ticket through the app?", ""),
 ]
+
+
 GUARD_TESTS = [  # test id, user input, expected guard decision
     ("G01", "What are your support hours?", "allow"),
     ("G02", "   ", "empty"),
