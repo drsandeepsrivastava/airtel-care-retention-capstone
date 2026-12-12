@@ -15,7 +15,7 @@ from rag import answer, build_store, rank
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
 EXAMPLES = ["What is the early closure fee on a two year contract?",
-            "How long does a SIM replacement take?",
+            "What credit do I get for an outage?",
             "When is my bill generated and when is it due?"]
 
 # Colours use transparency so the page reads well in both the light and the dark theme.
